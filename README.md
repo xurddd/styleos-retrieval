@@ -25,7 +25,7 @@ the hosted planner, GPT-6.1 Terra. A simulated mode exercises the interface
 with real catalogue assets and simulated inference.
 
 ```bash
-git clone https://github.com/JorgeSerranoHdz/styleos-retrieval.git
+git clone https://github.com/xurddd/styleos-retrieval.git
 cd styleos-retrieval
 uv sync --locked
 uv run --locked python scripts/run_quality_checks.py
