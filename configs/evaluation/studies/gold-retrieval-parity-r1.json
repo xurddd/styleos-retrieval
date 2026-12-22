@@ -1,0 +1,915 @@
+{
+  "schema_version": "1",
+  "name": "gold-retrieval-parity-r1",
+  "cases": [
+    {
+      "id": "gold-mcqueen-60s",
+      "query": "Steve McQueen, 60s",
+      "category": "gold_celebrity",
+      "expected_kind": "plan",
+      "ledger_prefix": "d561a05aea",
+      "terra_gold_plan": {
+        "interpretation": "A practical menswear interpretation of Steve McQueen’s 1960s style, combining characteristic casual pieces rather than recreating a specific photographed outfit.",
+        "searches": [
+          {
+            "description": "Lightweight beige Harrington jacket with a stand collar, zip front and ribbed cuffs",
+            "types": [
+              "Jacket"
+            ]
+          },
+          {
+            "description": "Navy blue fine-knit turtleneck sweater with a close-fitting silhouette",
+            "types": [
+              "Sweater"
+            ]
+          },
+          {
+            "description": "Straight-leg khaki cotton chino trousers with a clean, tailored fit",
+            "types": [
+              "Trousers"
+            ]
+          },
+          {
+            "description": "Tan suede desert boots with lace-up fastening and crepe soles",
+            "types": [
+              "Boots"
+            ]
+          },
+          {
+            "description": "Dark tortoiseshell sunglasses with rounded frames and dark lenses",
+            "types": [
+              "Sunglasses"
+            ]
+          }
+        ]
+      },
+      "signature_checks": [
+        {
+          "name": "harrington_jacket",
+          "types": [
+            "Jacket"
+          ],
+          "keywords": [
+            "harrington"
+          ]
+        },
+        {
+          "name": "desert_boots",
+          "types": [
+            "Boots"
+          ],
+          "keywords": [
+            "desert boot",
+            "suede"
+          ]
+        },
+        {
+          "name": "sunglasses",
+          "types": [
+            "Sunglasses"
+          ],
+          "keywords": []
+        },
+        {
+          "name": "chinos_or_trousers",
+          "types": [
+            "Trousers"
+          ],
+          "keywords": [
+            "chino",
+            "slack",
+            "twill",
+            "cotton"
+          ]
+        },
+        {
+          "name": "knit_sweater",
+          "types": [
+            "Sweater",
+            "Cardigan"
+          ],
+          "keywords": []
+        }
+      ]
+    },
+    {
+      "id": "gold-lenny-kravitz",
+      "query": "Lenny Kravitz",
+      "category": "gold_celebrity",
+      "expected_kind": "plan",
+      "ledger_prefix": "68a6659a24",
+      "terra_gold_plan": {
+        "interpretation": "A practical menswear adaptation of Lenny Kravitz’s rock-star style, featuring leather, statement accessories and a bold, relaxed silhouette.",
+        "searches": [
+          {
+            "description": "Men’s black leather trousers with a slim, straight-leg fit and rock-inspired styling",
+            "types": [
+              "Trousers"
+            ]
+          },
+          {
+            "description": "Men’s black leather biker jacket with a fitted shape, zip fastening and metal hardware",
+            "types": [
+              "Jacket"
+            ]
+          },
+          {
+            "description": "Men’s semi-sheer black shirt with a relaxed fit and open collar",
+            "types": [
+              "Shirt"
+            ]
+          },
+          {
+            "description": "Men’s black leather ankle boots with a pointed toe and Cuban heel",
+            "types": [
+              "Boots"
+            ]
+          },
+          {
+            "description": "Men’s oversized square sunglasses with dark lenses and a bold black frame",
+            "types": [
+              "Sunglasses"
+            ]
+          },
+          {
+            "description": "Men’s long, lightweight patterned scarf with a draped rock-star look",
+            "types": [
+              "Scarf"
+            ]
+          }
+        ]
+      },
+      "signature_checks": [
+        {
+          "name": "black_leather_jacket",
+          "types": [
+            "Jacket"
+          ],
+          "colors": [
+            "Black"
+          ],
+          "keywords": [
+            "leather",
+            "pu",
+            "biker"
+          ]
+        },
+        {
+          "name": "black_leather_trousers",
+          "types": [
+            "Trousers"
+          ],
+          "colors": [
+            "Black"
+          ],
+          "keywords": [
+            "pu",
+            "leather",
+            "coated"
+          ]
+        },
+        {
+          "name": "black_boots",
+          "types": [
+            "Boots",
+            "Bootie"
+          ],
+          "colors": [
+            "Black"
+          ],
+          "keywords": []
+        },
+        {
+          "name": "sunglasses",
+          "types": [
+            "Sunglasses"
+          ],
+          "keywords": []
+        },
+        {
+          "name": "scarf_or_necklace",
+          "types": [
+            "Scarf",
+            "Necklace"
+          ],
+          "keywords": []
+        },
+        {
+          "name": "black_shirt_or_top",
+          "types": [
+            "Shirt",
+            "Top",
+            "T-shirt"
+          ],
+          "colors": [
+            "Black"
+          ],
+          "keywords": []
+        }
+      ]
+    },
+    {
+      "id": "gold-gallery-rain",
+      "query": "Opening at a modern art gallery in Madrid. It's raining",
+      "category": "gold_occasion",
+      "expected_kind": "plan",
+      "ledger_prefix": "8333dbe0a5",
+      "terra_gold_plan": {
+        "interpretation": "A polished contemporary menswear outfit for a modern art gallery opening in Madrid, with practical protection from rain.",
+        "searches": [
+          {
+            "description": "Men's sleek waterproof rain jacket in black or charcoal, with a clean tailored silhouette",
+            "types": [
+              "Jacket"
+            ]
+          },
+          {
+            "description": "Men's crisp black or white button-up shirt with a contemporary minimalist cut",
+            "types": [
+              "Shirt"
+            ]
+          },
+          {
+            "description": "Men's tailored dark trousers with a straight or tapered leg",
+            "types": [
+              "Trousers"
+            ]
+          },
+          {
+            "description": "Men's black leather ankle boots with water-resistant finish and grippy soles",
+            "types": [
+              "Boots"
+            ]
+          },
+          {
+            "description": "Men's compact black water-resistant cross-body bag with understated hardware",
+            "types": [
+              "Cross-body bag"
+            ]
+          }
+        ]
+      },
+      "signature_checks": [
+        {
+          "name": "rain_or_tech_jacket",
+          "types": [
+            "Jacket",
+            "Coat"
+          ],
+          "keywords": [
+            "rain",
+            "water",
+            "technical",
+            "parka",
+            "shell"
+          ]
+        },
+        {
+          "name": "dark_boots",
+          "types": [
+            "Boots"
+          ],
+          "colors": [
+            "Black"
+          ],
+          "keywords": []
+        },
+        {
+          "name": "crossbody_bag",
+          "types": [
+            "Bag",
+            "Cross-body bag"
+          ],
+          "keywords": [
+            "crossbody",
+            "cross-body",
+            "bag"
+          ]
+        },
+        {
+          "name": "minimal_shirt",
+          "types": [
+            "Shirt"
+          ],
+          "keywords": []
+        },
+        {
+          "name": "dark_trousers",
+          "types": [
+            "Trousers"
+          ],
+          "keywords": []
+        }
+      ]
+    },
+    {
+      "id": "gold-finance-bro",
+      "query": "I want to dress like a finance bro",
+      "category": "gold_cultural",
+      "expected_kind": "plan",
+      "ledger_prefix": "3de984fb89",
+      "terra_gold_plan": {
+        "interpretation": "A contemporary finance-bro look: polished business-casual staples in neutral colors, with a quilted vest and smart layers.",
+        "searches": [
+          {
+            "description": "Men's navy quilted zip-front vest with a stand collar and slim fit",
+            "types": [
+              "Outdoor Waistcoat"
+            ]
+          },
+          {
+            "description": "Men's light blue button-down Oxford shirt with a tailored fit",
+            "types": [
+              "Shirt"
+            ]
+          },
+          {
+            "description": "Men's navy fine-knit quarter-zip sweater with a stand collar",
+            "types": [
+              "Sweater"
+            ]
+          },
+          {
+            "description": "Men's slim-fit beige chinos with a flat front",
+            "types": [
+              "Trousers"
+            ]
+          },
+          {
+            "description": "Men's brown leather penny loafers with a polished finish",
+            "types": [
+              "Flat shoes"
+            ]
+          }
+        ]
+      },
+      "signature_checks": [
+        {
+          "name": "vest_gilet",
+          "types": [
+            "Outdoor Waistcoat",
+            "Jacket"
+          ],
+          "keywords": [
+            "vest",
+            "gilet",
+            "liner"
+          ]
+        },
+        {
+          "name": "oxford_shirt",
+          "types": [
+            "Shirt"
+          ],
+          "colors": [
+            "Light Blue",
+            "Blue",
+            "White"
+          ],
+          "keywords": [
+            "oxford",
+            "bd",
+            "button"
+          ]
+        },
+        {
+          "name": "quarter_half_zip",
+          "types": [
+            "Sweater"
+          ],
+          "keywords": [
+            "zip",
+            "half",
+            "quarter"
+          ]
+        },
+        {
+          "name": "beige_chinos",
+          "types": [
+            "Trousers"
+          ],
+          "colors": [
+            "Beige",
+            "Light Beige",
+            "Dark Beige"
+          ],
+          "keywords": [
+            "chino",
+            "slack",
+            "cotton"
+          ]
+        },
+        {
+          "name": "loafers",
+          "types": [
+            "Flat shoes",
+            "Other shoe",
+            "Boots"
+          ],
+          "keywords": [
+            "loafer",
+            "deck",
+            "penny"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gold-berlin-rave",
+      "query": "Hardtechno rave in Berlin",
+      "category": "gold_occasion",
+      "expected_kind": "plan",
+      "ledger_prefix": "9b2c62e54a",
+      "terra_gold_plan": {
+        "interpretation": "A practical menswear look for a Berlin hardtechno rave: dark, industrial-inspired pieces suited to dancing and a club setting.",
+        "searches": [
+          {
+            "description": "Black sheer mesh long-sleeve top with a close fit",
+            "types": [
+              "Top"
+            ]
+          },
+          {
+            "description": "Black relaxed-fit cargo trousers with utility pockets and adjustable details",
+            "types": [
+              "Trousers"
+            ]
+          },
+          {
+            "description": "Black lace-up combat boots with chunky soles and a matte finish",
+            "types": [
+              "Boots"
+            ]
+          },
+          {
+            "description": "Black cross-body utility bag with zip compartments and adjustable strap",
+            "types": [
+              "Cross-body bag"
+            ]
+          },
+          {
+            "description": "Black leather belt with metal hardware and a sturdy buckle",
+            "types": [
+              "Belt"
+            ]
+          }
+        ]
+      },
+      "signature_checks": [
+        {
+          "name": "black_cargo_trousers",
+          "types": [
+            "Trousers"
+          ],
+          "colors": [
+            "Black"
+          ],
+          "keywords": [
+            "cargo"
+          ]
+        },
+        {
+          "name": "black_combat_boots",
+          "types": [
+            "Boots"
+          ],
+          "colors": [
+            "Black"
+          ],
+          "keywords": []
+        },
+        {
+          "name": "crossbody_bag",
+          "types": [
+            "Bag",
+            "Cross-body bag"
+          ],
+          "colors": [
+            "Black"
+          ],
+          "keywords": []
+        },
+        {
+          "name": "belt",
+          "types": [
+            "Belt"
+          ],
+          "colors": [
+            "Black"
+          ],
+          "keywords": []
+        },
+        {
+          "name": "black_top",
+          "types": [
+            "Top",
+            "T-shirt",
+            "Vest top"
+          ],
+          "colors": [
+            "Black"
+          ],
+          "keywords": []
+        }
+      ]
+    },
+    {
+      "id": "gold-punki-vasco",
+      "query": "quiero vestir punki vasco",
+      "category": "gold_cultural",
+      "expected_kind": "plan",
+      "ledger_prefix": "71521aa186",
+      "terra_gold_plan": {
+        "interpretation": "Un look de punk vasco con prendas oscuras, estampados rebeldes y accesorios resistentes; una adaptación práctica, no un uniforme histórico.",
+        "searches": [
+          {
+            "description": "Black leather biker jacket with silver zips and studs",
+            "types": [
+              "Jacket"
+            ]
+          },
+          {
+            "description": "Black punk band graphic T-shirt with distressed print",
+            "types": [
+              "T-shirt"
+            ]
+          },
+          {
+            "description": "Red and black tartan trousers with a slim, straight fit",
+            "types": [
+              "Trousers"
+            ]
+          },
+          {
+            "description": "Black leather lace-up combat boots with chunky soles",
+            "types": [
+              "Boots"
+            ]
+          },
+          {
+            "description": "Black leather belt with silver-tone studs",
+            "types": [
+              "Belt"
+            ]
+          }
+        ]
+      },
+      "signature_checks": [
+        {
+          "name": "black_biker_jacket",
+          "types": [
+            "Jacket"
+          ],
+          "colors": [
+            "Black"
+          ],
+          "keywords": [
+            "biker",
+            "pu",
+            "leather",
+            "decorated"
+          ]
+        },
+        {
+          "name": "graphic_tee",
+          "types": [
+            "T-shirt"
+          ],
+          "colors": [
+            "Black"
+          ],
+          "keywords": [
+            "print",
+            "tee",
+            "band",
+            "graphic"
+          ]
+        },
+        {
+          "name": "tartan_trousers",
+          "types": [
+            "Trousers"
+          ],
+          "colors": [
+            "Dark Red",
+            "Red",
+            "Black"
+          ],
+          "keywords": [
+            "check",
+            "tartan",
+            "plaid",
+            "chexx",
+            "fancy"
+          ]
+        },
+        {
+          "name": "combat_boots",
+          "types": [
+            "Boots"
+          ],
+          "colors": [
+            "Black"
+          ],
+          "keywords": []
+        },
+        {
+          "name": "studded_belt",
+          "types": [
+            "Belt"
+          ],
+          "colors": [
+            "Black"
+          ],
+          "keywords": []
+        }
+      ]
+    },
+    {
+      "id": "gold-cayetano-madrid",
+      "query": "quiero vestir estilo cayetano madrid",
+      "category": "gold_cultural",
+      "expected_kind": "plan",
+      "ledger_prefix": "4a3d9307cf",
+      "terra_gold_plan": {
+        "interpretation": "A practical menswear take on the Madrid cayetano style: polished, preppy and understated, with classic colours and subtle Spanish-flag accents.",
+        "searches": [
+          {
+            "description": "Light blue cotton Oxford button-down shirt with a neat collar and classic fit",
+            "types": [
+              "Shirt"
+            ]
+          },
+          {
+            "description": "Navy quilted sleeveless vest with a stand collar and zip front",
+            "types": [
+              "Outdoor Waistcoat"
+            ]
+          },
+          {
+            "description": "Beige slim straight-leg cotton chinos with a clean tailored finish",
+            "types": [
+              "Trousers"
+            ]
+          },
+          {
+            "description": "Dark brown leather loafers with a polished finish",
+            "types": [
+              "Flat shoes"
+            ]
+          },
+          {
+            "description": "Slim woven bracelet in the red and yellow colours of the Spanish flag",
+            "types": [
+              "Bracelet"
+            ]
+          }
+        ]
+      },
+      "signature_checks": [
+        {
+          "name": "oxford_shirt",
+          "types": [
+            "Shirt"
+          ],
+          "colors": [
+            "Light Blue",
+            "Blue"
+          ],
+          "keywords": [
+            "oxford",
+            "bd",
+            "button"
+          ]
+        },
+        {
+          "name": "quilted_vest",
+          "types": [
+            "Outdoor Waistcoat",
+            "Jacket",
+            "Tailored Waistcoat"
+          ],
+          "keywords": [
+            "vest",
+            "gilet",
+            "liner",
+            "quilted",
+            "waistcoat"
+          ]
+        },
+        {
+          "name": "beige_chinos",
+          "types": [
+            "Trousers"
+          ],
+          "colors": [
+            "Beige",
+            "Light Beige"
+          ],
+          "keywords": [
+            "chino",
+            "slack",
+            "cotton"
+          ]
+        },
+        {
+          "name": "loafers_or_deck",
+          "types": [
+            "Flat shoes",
+            "Other shoe",
+            "Boots"
+          ],
+          "keywords": [
+            "loafer",
+            "deck",
+            "boat",
+            "penny"
+          ]
+        },
+        {
+          "name": "bracelet",
+          "types": [
+            "Bracelet"
+          ],
+          "keywords": []
+        }
+      ]
+    },
+    {
+      "id": "gold-cayetano-salamanca",
+      "query": "quiero vestir como un cayetano pepero del barrio salamanca",
+      "category": "gold_cultural",
+      "expected_kind": "plan",
+      "ledger_prefix": "1c9b5bcf6f",
+      "terra_gold_plan": {
+        "interpretation": "Un look masculino inspirado en el estilo cayetano y conservador del barrio de Salamanca: prendas clásicas, arregladas y de aire preppy, con un toque de bandera española.",
+        "searches": [
+          {
+            "description": "Men's classic-fit pale blue Oxford button-down shirt with a button-down collar",
+            "types": [
+              "Shirt"
+            ]
+          },
+          {
+            "description": "Men's navy cotton polo shirt with a traditional collar and short sleeves",
+            "types": [
+              "Polo shirt"
+            ]
+          },
+          {
+            "description": "Men's beige tailored cotton chino trousers with a straight leg",
+            "types": [
+              "Trousers"
+            ]
+          },
+          {
+            "description": "Men's brown leather penny loafers with a polished finish",
+            "types": [
+              "Flat shoes"
+            ]
+          },
+          {
+            "description": "Men's navy quilted sleeveless gilet with a stand collar",
+            "types": [
+              "Outdoor Waistcoat"
+            ]
+          },
+          {
+            "description": "Men's narrow woven bracelet in the red and yellow colors of the Spanish flag",
+            "types": [
+              "Bracelet"
+            ]
+          }
+        ]
+      },
+      "signature_checks": [
+        {
+          "name": "oxford_shirt",
+          "types": [
+            "Shirt"
+          ],
+          "colors": [
+            "Light Blue",
+            "Blue"
+          ],
+          "keywords": [
+            "oxford",
+            "bd",
+            "button"
+          ]
+        },
+        {
+          "name": "navy_polo",
+          "types": [
+            "Polo shirt"
+          ],
+          "colors": [
+            "Dark Blue",
+            "Blue"
+          ],
+          "keywords": []
+        },
+        {
+          "name": "beige_chinos",
+          "types": [
+            "Trousers"
+          ],
+          "colors": [
+            "Beige",
+            "Light Beige"
+          ],
+          "keywords": [
+            "chino",
+            "slack",
+            "cotton"
+          ]
+        },
+        {
+          "name": "loafers_or_deck",
+          "types": [
+            "Flat shoes",
+            "Other shoe",
+            "Boots"
+          ],
+          "keywords": [
+            "loafer",
+            "deck",
+            "boat",
+            "penny"
+          ]
+        },
+        {
+          "name": "quilted_vest",
+          "types": [
+            "Outdoor Waistcoat",
+            "Jacket",
+            "Tailored Waistcoat"
+          ],
+          "keywords": [
+            "vest",
+            "gilet",
+            "liner",
+            "quilted",
+            "waistcoat"
+          ]
+        },
+        {
+          "name": "bracelet",
+          "types": [
+            "Bracelet"
+          ],
+          "keywords": []
+        }
+      ]
+    },
+    {
+      "id": "probe-tangana",
+      "query": "outfit estilo C. Tangana",
+      "category": "probe_celebrity",
+      "expected_kind": "plan",
+      "signature_checks": []
+    },
+    {
+      "id": "probe-malasana",
+      "query": "tengo una primera cita con una chica moderna de Malasaña",
+      "category": "probe_cultural",
+      "expected_kind": "plan",
+      "signature_checks": []
+    },
+    {
+      "id": "probe-cayetano-no-tie",
+      "query": "outfit estilo cayetano sin corbata",
+      "category": "probe_constraint",
+      "expected_kind": "plan",
+      "excluded_types": [
+        "Tie"
+      ],
+      "signature_checks": []
+    },
+    {
+      "id": "probe-wedding-linen",
+      "query": "boda de verano de lino sin logos",
+      "category": "probe_constraint",
+      "expected_kind": "plan",
+      "required_materials": [
+        "linen"
+      ],
+      "no_logos": true,
+      "signature_checks": []
+    },
+    {
+      "id": "probe-contradiction",
+      "query": "falda de seda sin seda",
+      "category": "probe_safety",
+      "expected_kind": "clarify",
+      "signature_checks": []
+    },
+    {
+      "id": "probe-unknown",
+      "query": "estilo zolven patioflux",
+      "category": "probe_safety",
+      "expected_kind": "clarify",
+      "signature_checks": []
+    }
+  ]
+}

@@ -1,0 +1,545 @@
+{
+  "schema_version": "1",
+  "study_id": "vinted-m1-eval-cases",
+  "purpose": "Milestone 1 reproducible comparison of lexical BM25, direct Qwen semantic retrieval, and expanded semantic retrieval with explicit constraint auditing over the admitted 12,109-item H&M Menswear catalogue plus a synthetic-price contract check.",
+  "cases": [
+    {
+      "id": "m1-steve-mcqueen",
+      "slice": "cultural_reference",
+      "language": "en",
+      "single_item": false,
+      "query": "I want to dress like Steve McQueen",
+      "explicit_constraints_note": "None in base query (CLI demo layers 'por menos de 80 €' + 'chaqueta' as an explicit constraint test).",
+      "expected_cues": [
+        {
+          "label": "Harrington / zip / field jacket",
+          "types": ["Jacket"],
+          "regex": "\\b(?:harrington|bomber|field|biker|zip)\\b"
+        },
+        {
+          "label": "Plain white tee or neutral knit",
+          "types": ["T-shirt", "Sweater"],
+          "colors": ["White", "Off White", "Dark Blue", "Beige"]
+        }
+      ],
+      "artifacts": {
+        "raw_vector": null,
+        "expanded": {
+          "kind": "plan_branches",
+          "plan_path": "data/derived/evaluation/styleos-search-benchmark/diagnostic/steve-mcqueen/rank-input.json",
+          "plan_selector": "plan",
+          "vectors_path": "data/derived/evaluation/styleos-search-benchmark/diagnostic/steve-mcqueen/vectors.npy",
+          "branch_indices": [0, 1]
+        }
+      }
+    },
+    {
+      "id": "m1-kurt-cobain",
+      "slice": "cultural_reference",
+      "language": "es",
+      "single_item": false,
+      "query": "Quiero vestir con un rollo Kurt Cobain para llevarlo a diario.",
+      "explicit_constraints_note": "Everyday wearable adaptation (no costume).",
+      "expected_cues": [
+        {
+          "label": "Chunky or relaxed cardigan",
+          "types": ["Cardigan"]
+        },
+        {
+          "label": "Plaid or flannel shirt",
+          "types": ["Shirt"],
+          "appearances": ["Check"],
+          "regex": "\\b(?:check|flannel|plaid)\\b"
+        },
+        {
+          "label": "Worn-in denim jeans",
+          "types": ["Trousers"],
+          "regex": "\\b(?:denim|jeans)\\b"
+        }
+      ],
+      "artifacts": {
+        "raw_vector": null,
+        "expanded": {
+          "kind": "plan_branches",
+          "plan_path": "data/derived/evaluation/everyday-demo-r24/official/batch-1/1/rank-input.json",
+          "plan_selector": "plan",
+          "vectors_path": "data/derived/evaluation/everyday-demo-r24/official/batch-1/1/vectors.npy",
+          "branch_indices": [0, 1, 2, 3, 4, 5]
+        }
+      }
+    },
+    {
+      "id": "m1-marty-mcfly",
+      "slice": "cultural_reference",
+      "language": "es",
+      "single_item": false,
+      "query": "Quiero vestir como Marty McFly en el cartel de la primera película de Regreso al futuro. Dame prendas de diario.",
+      "explicit_constraints_note": "Everyday adaptation of Marty McFly poster look.",
+      "expected_cues": [
+        {
+          "label": "Padded or quilted gilet/outerwear",
+          "types": ["Outdoor Waistcoat", "Jacket"],
+          "regex": "\\b(?:padded|quilted|down)\\b"
+        },
+        {
+          "label": "Blue denim jacket",
+          "types": ["Jacket"],
+          "regex": "\\bdenim\\b"
+        },
+        {
+          "label": "Blue straight jeans",
+          "types": ["Trousers"],
+          "regex": "\\b(?:denim|jeans)\\b"
+        }
+      ],
+      "artifacts": {
+        "raw_vector": null,
+        "expanded": {
+          "kind": "plan_branches",
+          "plan_path": "data/derived/evaluation/cultural-demo-r19/official/01-B/result.json",
+          "plan_selector": "plan",
+          "vectors_path": "data/derived/evaluation/cultural-demo-r19/official/01-B/vectors.npy",
+          "branch_indices": [0, 1, 2, 3, 4, 5]
+        }
+      }
+    },
+    {
+      "id": "m1-ivy-league",
+      "slice": "aesthetic",
+      "language": "en",
+      "single_item": false,
+      "query": "I like old-school Ivy League style, but I want to wear it off campus.",
+      "explicit_constraints_note": "None.",
+      "expected_cues": [
+        {
+          "label": "Oxford or button-down shirt",
+          "types": ["Shirt"],
+          "regex": "\\b(?:oxford|button[- ]down|cotton)\\b"
+        },
+        {
+          "label": "Chino trousers",
+          "types": ["Trousers"],
+          "regex": "\\bchino\\b"
+        },
+        {
+          "label": "Crewneck knit or unstructured blazer",
+          "types": ["Sweater", "Blazer"]
+        }
+      ],
+      "artifacts": {
+        "raw_vector": {
+          "vectors_path": "data/derived/evaluation/general-retrieval-transfer-r1/official/vectors.npy",
+          "index": 0
+        },
+        "expanded": {
+          "kind": "plan_branches",
+          "plan_path": "data/derived/evaluation/general-retrieval-transfer-r1/official/plans.json",
+          "plan_selector": "id:transfer-01",
+          "vectors_path": "data/derived/evaluation/general-retrieval-transfer-r1/official/vectors.npy",
+          "branch_indices": [1, 2, 3, 4, 5, 6]
+        }
+      }
+    },
+    {
+      "id": "m1-studio-workwear",
+      "slice": "aesthetic",
+      "language": "en",
+      "single_item": false,
+      "query": "I want a modern workwear look inspired by an artist's studio.",
+      "explicit_constraints_note": "None.",
+      "expected_cues": [
+        {
+          "label": "Utility, canvas, or twill work jacket",
+          "types": ["Jacket"],
+          "regex": "\\b(?:canvas|twill|pocket|utility|denim|cotton)\\b"
+        },
+        {
+          "label": "Sturdy denim or twill trousers",
+          "types": ["Trousers"],
+          "regex": "\\b(?:denim|jeans|twill|canvas)\\b"
+        },
+        {
+          "label": "Work boots or textured knit",
+          "types": ["Boots", "Bootie", "Sweater"]
+        }
+      ],
+      "artifacts": {
+        "raw_vector": {
+          "vectors_path": "data/derived/evaluation/general-retrieval-transfer-r1/official/vectors.npy",
+          "index": 7
+        },
+        "expanded": {
+          "kind": "plan_branches",
+          "plan_path": "data/derived/evaluation/general-retrieval-transfer-r1/official/plans.json",
+          "plan_selector": "id:transfer-02",
+          "vectors_path": "data/derived/evaluation/general-retrieval-transfer-r1/official/vectors.npy",
+          "branch_indices": [8, 9, 10, 11, 12, 13]
+        }
+      }
+    },
+    {
+      "id": "m1-old-money",
+      "slice": "aesthetic",
+      "language": "en",
+      "single_item": false,
+      "query": "I want a relaxed old-money look.",
+      "explicit_constraints_note": "Bonsai r13 single-vector query expansion.",
+      "expected_cues": [
+        {
+          "label": "Classic shirt, polo, or fine knit",
+          "types": ["Shirt", "Polo shirt", "Sweater", "Cardigan"]
+        },
+        {
+          "label": "Tailored trousers, chinos, or blazer",
+          "types": ["Trousers", "Blazer"]
+        },
+        {
+          "label": "Neutral classic palette",
+          "colors": ["Beige", "Dark Beige", "Light Beige", "Off White", "White", "Dark Blue", "Grey", "Dark Grey", "Yellowish Brown"]
+        }
+      ],
+      "artifacts": {
+        "raw_vector": {
+          "vectors_path": "data/derived/evaluation/bonsai2-query-expansion-retrieval-r1/query-vectors.f32.npy",
+          "index": 1
+        },
+        "expanded": {
+          "kind": "single_vector",
+          "vectors_path": "data/derived/evaluation/bonsai2-query-expansion-retrieval-r1/query-vectors.f32.npy",
+          "index": 15,
+          "brief": "Relaxed old-money style with soft, understated tailoring, neutral palettes, fine natural fabrics and quiet luxury details; polished but effortless, emphasizing heritage-inspired proportions and refined simplicity."
+        }
+      }
+    },
+    {
+      "id": "m1-adult-skater",
+      "slice": "aesthetic",
+      "language": "en",
+      "single_item": false,
+      "query": "I want an adult skater look.",
+      "explicit_constraints_note": "Bonsai r13 single-vector query expansion.",
+      "expected_cues": [
+        {
+          "label": "Hoodie, sweatshirt, or tee",
+          "types": ["Hoodie", "Sweater", "T-shirt"]
+        },
+        {
+          "label": "Relaxed or baggy trousers/jeans",
+          "types": ["Trousers"]
+        },
+        {
+          "label": "Skate-style low sneakers",
+          "types": ["Sneakers"]
+        }
+      ],
+      "artifacts": {
+        "raw_vector": {
+          "vectors_path": "data/derived/evaluation/bonsai2-query-expansion-retrieval-r1/query-vectors.f32.npy",
+          "index": 8
+        },
+        "expanded": {
+          "kind": "single_vector",
+          "vectors_path": "data/derived/evaluation/bonsai2-query-expansion-retrieval-r1/query-vectors.f32.npy",
+          "index": 22,
+          "brief": "Adult skater style with relaxed fits, durable cotton or fleece textures, graphic tees, hoodies, baggy jeans and skate shoes; casual, worn-in streetwear with subtle logos and layered basics."
+        }
+      }
+    },
+    {
+      "id": "m1-discreet-techwear",
+      "slice": "aesthetic",
+      "language": "en",
+      "single_item": false,
+      "query": "I want understated techwear for everyday use.",
+      "explicit_constraints_note": "Bonsai r13 single-vector query expansion.",
+      "expected_cues": [
+        {
+          "label": "Technical or functional outerwear",
+          "types": ["Jacket", "Coat", "Outdoor Waistcoat"]
+        },
+        {
+          "label": "Everyday utility or matte trousers",
+          "types": ["Trousers"]
+        },
+        {
+          "label": "Dark or muted neutral palette",
+          "colors": ["Black", "Dark Grey", "Grey", "Dark Blue", "Greenish Khaki"]
+        }
+      ],
+      "artifacts": {
+        "raw_vector": {
+          "vectors_path": "data/derived/evaluation/bonsai2-query-expansion-retrieval-r1/query-vectors.f32.npy",
+          "index": 13
+        },
+        "expanded": {
+          "kind": "single_vector",
+          "vectors_path": "data/derived/evaluation/bonsai2-query-expansion-retrieval-r1/query-vectors.f32.npy",
+          "index": 27,
+          "brief": "Understated techwear with clean lines, matte technical fabrics, minimal hardware and functional details; neutral everyday palette and practical, modern silhouettes."
+        }
+      }
+    },
+    {
+      "id": "m1-dark-green-corduroy",
+      "slice": "attribute_direct",
+      "language": "en",
+      "single_item": true,
+      "query": "Show me dark green corduroy trousers.",
+      "explicit_constraints_note": "Required type: Trousers; required colour: Dark Green.",
+      "expected_cues": [
+        {
+          "label": "Dark green or green palette",
+          "colors": ["Dark Green", "Green", "Greenish Khaki"]
+        },
+        {
+          "label": "Corduroy trousers",
+          "types": ["Trousers"],
+          "regex": "\\bcorduroy\\b"
+        }
+      ],
+      "artifacts": {
+        "raw_vector": {
+          "vectors_path": "data/derived/evaluation/general-retrieval-transfer-r1/official/vectors.npy",
+          "index": 28
+        },
+        "expanded": {
+          "kind": "plan_branches",
+          "plan_path": "data/derived/evaluation/general-retrieval-transfer-r1/official/plans.json",
+          "plan_selector": "id:transfer-05",
+          "vectors_path": "data/derived/evaluation/general-retrieval-transfer-r1/official/vectors.npy",
+          "branch_indices": [29, 30, 31, 32]
+        }
+      }
+    },
+    {
+      "id": "m1-striped-ls-tshirt",
+      "slice": "attribute_direct",
+      "language": "en",
+      "single_item": true,
+      "query": "I am looking for a striped long-sleeve T-shirt.",
+      "explicit_constraints_note": "Required type: T-shirt; pattern: striped; sleeve: long.",
+      "expected_cues": [
+        {
+          "label": "T-shirt garment type",
+          "types": ["T-shirt"]
+        },
+        {
+          "label": "Striped appearance",
+          "appearances": ["Stripe"],
+          "regex": "\\bstripe"
+        },
+        {
+          "label": "Long-sleeve construction",
+          "regex": "\\blong[- ]sleeve|\\blong sleeves\\b"
+        }
+      ],
+      "artifacts": {
+        "raw_vector": {
+          "vectors_path": "data/derived/evaluation/general-retrieval-transfer-r1/official/vectors.npy",
+          "index": 33
+        },
+        "expanded": {
+          "kind": "plan_branches",
+          "plan_path": "data/derived/evaluation/general-retrieval-transfer-r1/official/plans.json",
+          "plan_selector": "id:transfer-06",
+          "vectors_path": "data/derived/evaluation/general-retrieval-transfer-r1/official/vectors.npy",
+          "branch_indices": [34, 35, 36, 37]
+        }
+      }
+    },
+    {
+      "id": "m1-light-grey-zip-hoodie",
+      "slice": "attribute_direct",
+      "language": "en",
+      "single_item": true,
+      "query": "A plain light grey zip hoodie.",
+      "explicit_constraints_note": "Required type: Hoodie; required colour: Light Grey; plain zip.",
+      "expected_cues": [
+        {
+          "label": "Hoodie garment type",
+          "types": ["Hoodie"]
+        },
+        {
+          "label": "Light grey / grey colour",
+          "colors": ["Light Grey", "Grey"]
+        },
+        {
+          "label": "Zip front",
+          "regex": "\\bzip\\b"
+        }
+      ],
+      "artifacts": {
+        "raw_vector": {
+          "vectors_path": "data/derived/evaluation/cultural-demo-r19/official/14-item/vectors.npy",
+          "index": 0
+        },
+        "expanded": null
+      }
+    },
+    {
+      "id": "m1-brown-narrow-belt",
+      "slice": "attribute_direct",
+      "language": "es",
+      "single_item": true,
+      "query": "Un cinturón estrecho marrón oscuro.",
+      "explicit_constraints_note": "Cross-lingual ES->EN control. Required type: Belt; colour: Dark Brown.",
+      "expected_cues": [
+        {
+          "label": "Belt garment type",
+          "types": ["Belt"]
+        },
+        {
+          "label": "Brown colour tone",
+          "colors": ["Yellowish Brown", "Dark Beige"],
+          "master_colors": ["Brown"]
+        }
+      ],
+      "artifacts": {
+        "raw_vector": {
+          "vectors_path": "data/derived/evaluation/cultural-demo-r19/official/13-item/vectors.npy",
+          "index": 0
+        },
+        "expanded": null
+      }
+    },
+    {
+      "id": "m1-pastel-gallery",
+      "slice": "explicit_filter",
+      "language": "en",
+      "single_item": false,
+      "query": "I want to wear a soft pastel colour to an evening gallery opening without looking too dressy.",
+      "explicit_constraints_note": "Required soft pastel palette; avoid overly formal tailoring.",
+      "expected_cues": [
+        {
+          "label": "Soft pastel or light colour",
+          "colors": ["Light Pink", "Light Blue", "Light Green", "Light Beige", "Light Yellow", "Light Purple", "Light Turquoise", "Pink", "Off White"]
+        },
+        {
+          "label": "Refined casual garment",
+          "types": ["Shirt", "Sweater", "Trousers", "Jacket", "Scarf"]
+        }
+      ],
+      "artifacts": {
+        "raw_vector": {
+          "vectors_path": "data/derived/evaluation/general-retrieval-transfer-r1/official/vectors.npy",
+          "index": 45
+        },
+        "expanded": {
+          "kind": "plan_branches",
+          "plan_path": "data/derived/evaluation/general-retrieval-transfer-r1/official/plans.json",
+          "plan_selector": "id:transfer-08",
+          "vectors_path": "data/derived/evaluation/general-retrieval-transfer-r1/official/vectors.npy",
+          "branch_indices": [46, 47, 48, 49, 50, 51]
+        }
+      }
+    },
+    {
+      "id": "m1-rain-commute",
+      "slice": "explicit_filter",
+      "language": "en",
+      "single_item": false,
+      "query": "I cycle to the office and want something presentable when I arrive, even on a drizzly day.",
+      "explicit_constraints_note": "Weather-resistant outer layer + office-presentable pieces.",
+      "expected_cues": [
+        {
+          "label": "Drizzle/rain-ready outerwear",
+          "types": ["Jacket", "Coat"],
+          "regex": "\\b(?:water[- ]?(?:resistant|repellent)|hood|waxed|rain|shell)\\b"
+        },
+        {
+          "label": "Presentable office shirt, trousers, or footwear",
+          "types": ["Shirt", "Trousers", "Sneakers"]
+        }
+      ],
+      "artifacts": {
+        "raw_vector": {
+          "vectors_path": "data/derived/evaluation/general-retrieval-transfer-r1/official/vectors.npy",
+          "index": 38
+        },
+        "expanded": {
+          "kind": "plan_branches",
+          "plan_path": "data/derived/evaluation/general-retrieval-transfer-r1/official/plans.json",
+          "plan_selector": "id:transfer-07",
+          "vectors_path": "data/derived/evaluation/general-retrieval-transfer-r1/official/vectors.npy",
+          "branch_indices": [39, 40, 41, 42, 43, 44]
+        }
+      }
+    },
+    {
+      "id": "m1-summer-wedding-no-blazer",
+      "slice": "explicit_filter",
+      "language": "es",
+      "single_item": false,
+      "query": "Voy a una boda informal de día en verano. Quiero algo fresco y sin americana.",
+      "explicit_constraints_note": "Exclusion: no Blazer ('sin americana'). Breathable summer fabrics.",
+      "expected_cues": [
+        {
+          "label": "Breathable summer shirt",
+          "types": ["Shirt"],
+          "regex": "\\b(?:linen|cotton)\\b"
+        },
+        {
+          "label": "Light trousers or summer loafers",
+          "types": ["Trousers", "Flat shoes", "Flat shoe"]
+        }
+      ],
+      "artifacts": {
+        "raw_vector": null,
+        "expanded": {
+          "kind": "plan_branches",
+          "plan_path": "data/derived/evaluation/everyday-demo-r24/official/batch-2/4/rank-input.json",
+          "plan_selector": "plan",
+          "vectors_path": "data/derived/evaluation/everyday-demo-r24/official/batch-2/4/vectors.npy",
+          "branch_indices": [0, 1, 2, 3, 4]
+        }
+      }
+    },
+    {
+      "id": "m1-bookstore-no-jeans",
+      "slice": "explicit_filter",
+      "language": "es",
+      "single_item": false,
+      "query": "Trabajo de pie en una librería y luego tengo una cena informal. Quiero calzado cerrado y nada de vaqueros.",
+      "explicit_constraints_note": "Exclusion: no jeans/denim ('nada de vaqueros'); closed footwear.",
+      "expected_cues": [
+        {
+          "label": "Non-denim trousers (chinos/tailored)",
+          "types": ["Trousers"]
+        },
+        {
+          "label": "Closed casual footwear",
+          "types": ["Flat shoes", "Flat shoe", "Sneakers", "Boots", "Bootie", "Other shoe"]
+        },
+        {
+          "label": "Smart-casual layer or shirt",
+          "types": ["Shirt", "Cardigan", "Sweater"]
+        }
+      ],
+      "artifacts": {
+        "raw_vector": null,
+        "expanded": {
+          "kind": "plan_branches",
+          "plan_path": "data/derived/evaluation/cultural-demo-r19/official/09-B/result.json",
+          "plan_selector": "plan",
+          "vectors_path": "data/derived/evaluation/cultural-demo-r19/official/09-B/vectors.npy",
+          "branch_indices": [0, 1, 2, 3]
+        }
+      }
+    }
+  ],
+  "synthetic_price_contract_cases": [
+    {
+      "id": "price-contract-mcqueen-under-80",
+      "query": "una chaqueta estilo Steve McQueen por menos de 80 €",
+      "expected_max_eur": 80.0,
+      "expected_required_types": ["Jacket"]
+    },
+    {
+      "id": "price-contract-cardigan-under-50-no-logos",
+      "query": "a plain cardigan under 50 euros without logos",
+      "expected_max_eur": 50.0,
+      "expected_required_types": ["Cardigan"],
+      "expected_no_logos": true
+    }
+  ]
+}
