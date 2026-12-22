@@ -24,6 +24,25 @@ Style and occasion searches also need an OpenAI API key with access to
 the hosted planner, GPT-6.1 Terra. A simulated mode exercises the interface
 with real catalogue assets and simulated inference.
 
+```bash
+git clone https://github.com/JorgeSerranoHdz/styleos-retrieval.git
+cd styleos-retrieval
+uv sync --locked
+uv run --locked python scripts/run_quality_checks.py
+```
+
+The quality script runs Ruff, Pyright and the synthetic unit test suite without
+catalogue files, model weights or API keys. Once the H&M catalogue, images and
+embeddings are prepared locally, the web demo starts in either mode:
+
+```bash
+# Simulated inference with local catalogue assets
+uv run --locked python scripts/serve_styleos.py --fake
+
+# Live mode (local Qwen3-VL-Embedding-2B and hosted GPT-6.1 Terra)
+OPENAI_API_KEY=... uv run --locked python scripts/serve_styleos.py
+```
+
 ## How search works
 
 The search box routes recognized garment requests directly to local retrieval.
@@ -174,6 +193,32 @@ prompts also produced mixed results. The useful changes were often narrower,
 such as checking descriptions to distinguish padded gilets from suit waistcoats
 or testing an attribute correction against existing control queries.
 
+### Testing local query-expansion models
+
+I also ran a follow-up research study to test whether a
+small local model could replace the hosted planner. I distilled a 3-way
+routing contract (`plan`, `lookup` and `clarify`) with explicit hard
+constraints from DeepSeek V4 Pro into local Qwen3-0.6B and Qwen3-1.7B
+checkpoints (`Q8_0` GGUF), paired them with deterministic post-validation
+guardrails and an editable external cultural glossary, and evaluated them
+across bilingual out-of-distribution search suites.
+
+The fine-tuned Qwen3-1.7B model compiled output schema, constraint preservation
+and routing policy reliably, reaching 75.0% to 84.4% strict compliance across
+the three out-of-distribution suites (48/64, 50/64 and 54/64) at roughly
+1.03–1.08 s median latency. In follow-up ablations, I tested external
+web-lookup pipelines (Tavily, Serper and Brave, plus multimodal image fusion)
+and ran zero-shot scale probes comparing the fine-tuned 1.7B student against
+Qwen3-8B, Qwen3-14B-AWQ and frontier planners.
+
+The empirical takeaway was straightforward: supervised fine-tuning solves
+contract compliance and routing on sub-2B hardware, but open-world cultural
+recall and noisy web-search evidence remain the real quality bottleneck.
+Because of that gap, `main` keeps the hosted GPT-6.1 Terra planner paired with
+local Qwen3-VL-Embedding-2B retrieval, while the full local-expander code,
+evaluations and closing report are archived on the `research/open-expander-v1`
+branch.
+
 ### Returning to a usable demo
 
 Later experiments added web lookup for unfamiliar people and styles. They also
@@ -183,10 +228,11 @@ general request for their style. Further changes introduced regressions in
 previously useful searches, so I restored the earlier demo and kept those
 experiments as research history.
 
-The release builds on that restored version. The final interface work focused
-on presenting the query and catalogue results clearly, with a compact desktop
-layout for the recording. Broader style coverage, representative web evidence
-and combined query/profile evaluation remain open questions.
+The release builds on that restored version. The final interface work widened
+the search bar to accommodate longer occasion queries and added an inline
+clarification reply flow so follow-up answers refine the query in place.
+Broader style coverage, representative web evidence and combined query/profile
+evaluation remain open questions.
 
 ---
 
