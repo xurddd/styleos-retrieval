@@ -4,120 +4,1014 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>StyleOS — Find your style</title>
-<meta name="description" content="Discover clothes inspired by a style, an icon, or an occasion. Browse the H&M catalogue.">
+<meta name="description" content="Discover clothes inspired by a style, an occasion, or a piece of clothing. Browse the H&amp;M catalog.">
 <style>
-:root{color-scheme:light;--ink:#211f1b;--paper:#faf7ef;--orange:#ff6944;--line:#ded8cd;--muted:#625d55}
-*,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.5 "Helvetica Neue",Arial,sans-serif}
-.shell{width:min(1320px,calc(100% - 96px));margin:auto}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:23px 0;border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:9px;color:inherit;text-decoration:none;font-size:1.7rem;font-weight:850;letter-spacing:-.07em}
-.brand-mark{display:grid;place-items:center;width:33px;height:33px;border-radius:50%;background:var(--orange);font-size:1.28rem;line-height:1}
-.catalogue{display:inline-flex;align-items:center;gap:7px;font-size:.875rem;color:var(--muted);white-space:nowrap}
-.catalogue-logo{display:block;width:30px;height:auto}
-.hero{display:grid;grid-template-columns:1.14fr .86fr;gap:clamp(26px,5vw,82px);align-items:center;padding:clamp(44px,6vw,95px) 0}
-h1{font-size:clamp(3.5rem,7.2vw,7.4rem);line-height:.86;letter-spacing:-.083em;margin:0;font-weight:850}
-h1 em{display:block;font-family:Georgia,serif;font-weight:400;letter-spacing:-.087em}
-.intro{margin:26px 0 24px;max-width:34rem;color:var(--muted);font-size:clamp(1rem,1.45vw,1.175rem)}
-.search{display:flex;gap:8px;border:1px solid #302b26;background:white;border-radius:9px;padding:6px;box-shadow:4px 4px 0 #302b26}
-input,button{font:inherit}
-input{border:0;background:none;padding:11px 9px;width:100%;min-width:0;color:var(--ink);border-radius:4px}
-button{cursor:pointer;border-radius:5px}
-.submit{padding:0 21px;background:var(--orange);font-weight:780;color:#21130d;border:0}
-.submit:disabled{cursor:wait;opacity:.7}
-input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #96502e;outline-offset:3px}
-.collage{position:relative;isolation:isolate;aspect-ratio:1.2;overflow:hidden;background:var(--orange);border-radius:4px}
-.collage::before{content:"";position:absolute;inset:8%;border:1px solid #822e1d5e;border-radius:50%;transform:rotate(-23deg) scale(1.2,.92)}
-.collage img{position:absolute;width:46%;height:69%;object-fit:cover;background:#f1eeeb;border:5px solid #fffaf1;box-shadow:6px 12px 24px #7027124d}
-.collage img:nth-child(1){left:10%;top:15%;transform:rotate(-13deg)}
-.collage img:nth-child(2){left:46%;top:10%;transform:rotate(11deg)}
-.collage img:nth-child(3){left:53%;top:52%;width:35%;height:38%;transform:rotate(-8deg);object-fit:contain}
-.collage span{position:absolute;left:8%;bottom:8%;font-size:clamp(1.7rem,4vw,4.2rem);line-height:1;color:#2b160f}
-.results{border-top:1px solid var(--line);padding:30px 0 48px;scroll-margin-top:18px}
-.results h2{font-size:clamp(1.55rem,3.5vw,3rem);letter-spacing:-.055em;line-height:1.05;margin:0;overflow-wrap:anywhere}
-.summary{margin:12px 0 0;color:var(--muted);max-width:62ch}
-.summary:empty{margin:0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:25px 12px}
-.grid:not(:empty){margin-top:22px}
-.product{margin:0;min-width:0}
-.product img{width:100%;aspect-ratio:4/5;object-fit:contain;display:block;mix-blend-mode:multiply}
-.photo{background:#f1eee8;border-radius:4px;overflow:hidden}
-.product h3{font-size:.97rem;line-height:1.3;margin:9px 0 0}
-.product p{font-size:.875rem;color:var(--muted);margin:3px 0 0}
-footer{border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;padding:14px 0 24px;color:var(--muted);font-size:.875rem}
-[hidden]{display:none}
-@media(max-width:900px){.shell{width:calc(100% - 48px)}.hero{gap:28px}h1{font-size:clamp(3.2rem,8.3vw,5.4rem)}}
-@media(min-width:901px){
-  :root{--hero-height:clamp(220px,30svh,320px)}
-  header{padding:12px 0}
-  .hero{grid-template-columns:1.4fr 1fr;height:var(--hero-height);padding:16px 0;gap:40px}
-  h1{font-size:clamp(2.6rem,5.8svh,4rem)}
-  .intro{margin:8px 0 10px;max-width:none;font-size:.95rem;line-height:1.4}
-  input{padding:8px 9px}
-  .collage{height:100%;width:auto;max-width:100%;aspect-ratio:1.5;justify-self:end}
-  .collage span{font-size:2.5rem}
-  .results{padding:16px 0 20px}
-  .results h2{font-size:clamp(1.4rem,2vw,1.9rem)}
-  .grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px 16px}
-  .grid:not(:empty){margin-top:14px}
-  .product img{height:clamp(90px,calc((100svh - var(--hero-height) - 270px)/2),240px);aspect-ratio:auto}
-  .product h3{margin-top:6px;font-size:.9rem}
-  .product p{margin-top:1px;font-size:.8rem}
-  footer{padding:10px 0 14px}
+:root {
+  color-scheme: light;
+  --bg: #FFFFFF;
+  --surface: #FFFFFF;
+  --surface-subtle: #F8FAFC;
+  --ink: #0F1419;
+  --muted: #536471;
+  --border: #E2E8F0;
+  --border-subtle: #EFF3F4;
+  --accent: #1D9BF0;
+  --accent-hover: #1A8CD8;
+  --accent-deep: #0F6CBD;
+  --accent-tint: #E8F5FE;
+  --accent-tint-soft: #F0F9FF;
+  --accent-border: #BAE6FD;
+  --accent-ring: rgba(29, 155, 240, 0.24);
+  --error-bg: #FEF2F2;
+  --error-border: #FECACA;
+  --error-ink: #991B1B;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
-@media(max-width:660px){.shell{width:calc(100% - 32px)}header{padding:14px 0}.hero{grid-template-columns:1fr;padding:36px 0}.collage{max-height:340px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.submit{padding:0 12px}}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.5;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+input, button {
+  font: inherit;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:is(a, button, input):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Shared Brand & Attribution */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  text-decoration: none;
+  border-radius: 12px;
+  padding: 2px 4px;
+  transition: opacity 160ms ease, transform 160ms ease;
+}
+
+.brand:hover {
+  opacity: 0.88;
+}
+
+.brand:active {
+  transform: scale(0.985);
+}
+
+.brand-mark {
+  display: block;
+  flex: 0 0 auto;
+  transition: width 220ms ease, height 220ms ease;
+}
+
+.brand-wordmark {
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.brand-accent {
+  color: var(--accent);
+}
+
+.hm-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 9999px;
+  padding: 5px 11px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.hm-logo {
+  display: block;
+  width: 20px;
+  height: auto;
+  flex: 0 0 auto;
+}
+
+/* Search Pill */
+.search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface);
+  border: 1.5px solid #CBD5E1;
+  border-radius: 9999px;
+  box-shadow: 0 2px 6px rgba(15, 20, 25, 0.04), 0 10px 28px rgba(15, 20, 25, 0.06);
+  transition: border-color 160ms ease, box-shadow 180ms ease;
+}
+
+.search:hover {
+  border-color: #94A3B8;
+  box-shadow: 0 4px 10px rgba(15, 20, 25, 0.05), 0 12px 30px rgba(15, 20, 25, 0.08);
+}
+
+.search:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-ring), 0 8px 24px rgba(15, 20, 25, 0.06);
+}
+
+.search-icon {
+  display: block;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 auto;
+  color: var(--muted);
+}
+
+#query {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: clamp(1.18rem, 2.1vw, 1.55rem);
+  font-weight: 500;
+  line-height: 1.35;
+  padding: 13px 4px;
+  outline: none;
+}
+
+#query::placeholder {
+  color: var(--muted);
+  opacity: 0.85;
+}
+
+#query::-webkit-search-cancel-button,
+#query::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.clear-btn {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 9999px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.clear-btn:hover {
+  background: var(--border-subtle);
+  color: var(--ink);
+}
+
+.clear-btn svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
+.submit {
+  flex: 0 0 auto;
+  border: 0;
+  border-radius: 9999px;
+  background: var(--accent);
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 1.12rem;
+  line-height: 1;
+  padding: 15px 30px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 150ms ease, transform 120ms ease, opacity 150ms ease;
+}
+
+.submit:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.submit:active:not(:disabled) {
+  background: var(--accent-deep);
+  transform: scale(0.98);
+}
+
+.submit:disabled {
+  cursor: wait;
+  opacity: 0.75;
+}
+
+/* Landing State */
+body[data-state="landing"] .chrome {
+  flex: 1 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 20px 44px;
+  background: var(--bg);
+}
+
+body[data-state="landing"] .chrome-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+  max-width: 1080px;
+}
+
+body[data-state="landing"] .brand {
+  gap: clamp(12px, 1.8vw, 18px);
+}
+
+body[data-state="landing"] .brand-mark {
+  width: clamp(72px, 8.5vw, 96px);
+  height: clamp(72px, 8.5vw, 96px);
+}
+
+body[data-state="landing"] .brand-wordmark {
+  font-size: clamp(3.3rem, 7.5vw, 5.25rem);
+  letter-spacing: -0.05em;
+}
+
+body[data-state="landing"] .hm-badge {
+  margin-top: 16px;
+  padding: 7px 15px;
+  gap: 7px;
+  font-size: 0.92rem;
+}
+
+body[data-state="landing"] .hm-logo {
+  width: 24px;
+}
+
+.tagline {
+  margin: 16px 0 28px;
+  color: var(--muted);
+  font-size: clamp(1.08rem, 1.7vw, 1.32rem);
+  line-height: 1.4;
+  max-width: 40rem;
+}
+
+body[data-state="landing"] .search {
+  width: min(1020px, 94vw);
+  padding: 8px 8px 8px 24px;
+}
+
+.chips {
+  margin-top: 20px;
+  width: min(1020px, 94vw);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.chip {
+  border: 1px solid var(--border);
+  border-radius: 9999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.96rem;
+  font-weight: 600;
+  line-height: 1.25;
+  padding: 9px 18px;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 120ms ease;
+}
+
+.chip:hover:not(:disabled) {
+  background: var(--accent-tint-soft);
+  border-color: var(--accent-border);
+  color: var(--accent-deep);
+}
+
+.chip:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.chip:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+body[data-state="landing"] .main {
+  display: none;
+}
+
+/* Active Results Sticky Header State */
+body[data-state="results"] .chrome {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  flex: 0 0 auto;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 14px 28px;
+}
+
+body[data-state="results"] .chrome-inner {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: "brand search badge";
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+body[data-state="results"] .brand {
+  grid-area: brand;
+  gap: 10px;
+}
+
+body[data-state="results"] .brand-mark {
+  width: 42px;
+  height: 42px;
+}
+
+body[data-state="results"] .brand-wordmark {
+  font-size: 1.78rem;
+  letter-spacing: -0.045em;
+}
+
+body[data-state="results"] .hm-badge {
+  grid-area: badge;
+  justify-self: end;
+  padding: 6px 12px;
+  font-size: 0.86rem;
+}
+
+body[data-state="results"] .hm-logo {
+  width: 22px;
+}
+
+body[data-state="results"] .hm-prefix,
+body[data-state="results"] .tagline,
+body[data-state="results"] .chips {
+  display: none;
+}
+
+body[data-state="results"] .search {
+  grid-area: search;
+  width: 100%;
+  max-width: 1020px;
+  justify-self: center;
+  padding: 6px 6px 6px 20px;
+  border-width: 1.5px;
+  box-shadow: 0 1px 3px rgba(15, 20, 25, 0.05);
+}
+
+body[data-state="results"] .search:hover {
+  box-shadow: 0 2px 8px rgba(15, 20, 25, 0.07);
+}
+
+body[data-state="results"] .search:focus-within {
+  box-shadow: 0 0 0 4px var(--accent-ring), 0 4px 14px rgba(15, 20, 25, 0.05);
+}
+
+body[data-state="results"] .search-icon {
+  width: 22px;
+  height: 22px;
+}
+
+body[data-state="results"] #query {
+  padding: 10px 4px;
+  font-size: 1.15rem;
+  font-weight: 500;
+}
+
+body[data-state="results"] .submit {
+  padding: 12px 24px;
+  font-size: 1.02rem;
+  font-weight: 700;
+}
+
+/* Main & Results */
+.main {
+  flex: 1 0 auto;
+  width: 100%;
+  background: var(--bg);
+}
+
+.results {
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 20px 28px 52px;
+}
+
+.results-head {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin-bottom: 18px;
+}
+
+.results h2 {
+  margin: 0;
+  font-size: clamp(1.75rem, 3.2vw, 2.55rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.summary {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.45;
+  color: var(--muted);
+  max-width: 64ch;
+}
+
+.summary:empty {
+  display: none;
+}
+
+.summary[data-tone="count"] {
+  background: var(--accent-tint-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent-deep);
+  border-radius: 9999px;
+  padding: 4px 13px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.summary[data-tone="loading"] {
+  flex: 1 0 100%;
+}
+
+.summary[data-tone="question"] {
+  flex: 1 0 100%;
+  background: var(--accent-tint-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--ink);
+  border-radius: 14px;
+  padding: 14px 18px;
+}
+
+.summary[data-tone="empty"] {
+  flex: 1 0 100%;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  border-radius: 14px;
+  padding: 16px 18px;
+}
+
+.summary[data-tone="error"] {
+  flex: 1 0 100%;
+  background: var(--error-bg);
+  border: 1px solid var(--error-border);
+  color: var(--error-ink);
+  border-radius: 14px;
+  padding: 14px 18px;
+}
+
+.clarify-reply {
+  flex: 1 0 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.clarify-reply[hidden] {
+  display: none;
+}
+
+#clarify-input {
+  flex: 1 1 280px;
+  min-width: 0;
+  height: 42px;
+  padding: 0 16px;
+  border-radius: 9999px;
+  border: 1px solid var(--accent-border);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.96rem;
+  outline: none;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+#clarify-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-ring);
+}
+
+.clarify-submit,
+.clarify-cancel {
+  height: 42px;
+  padding: 0 18px;
+  border-radius: 9999px;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, opacity 140ms ease;
+}
+
+.clarify-submit {
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #FFFFFF;
+}
+
+.clarify-submit:hover:not(:disabled) {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.clarify-cancel {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+}
+
+.clarify-cancel:hover:not(:disabled) {
+  background: var(--accent-tint-soft);
+  border-color: var(--accent-border);
+  color: var(--accent-deep);
+}
+
+.clarify-submit:disabled,
+.clarify-cancel:disabled,
+#clarify-input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Product Grid & Cards */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 20px 16px;
+}
+
+.product {
+  margin: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.product:not(.product-skeleton):hover {
+  border-color: #CBD5E1;
+  box-shadow: 0 8px 24px rgba(15, 20, 25, 0.07);
+  transform: translateY(-2px);
+}
+
+.photo {
+  background: var(--surface-subtle);
+  aspect-ratio: 4 / 5;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  mix-blend-mode: multiply;
+  transition: transform 220ms ease;
+}
+
+.product:not(.product-skeleton):hover .photo img {
+  transform: scale(1.03);
+}
+
+.product-meta {
+  padding: 11px 13px 13px;
+}
+
+.product h3 {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 650;
+  line-height: 1.35;
+  color: var(--ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.product p {
+  margin: 4px 0 0;
+  font-size: 0.85rem;
+  line-height: 1.35;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Loading Skeletons */
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.skeleton-photo,
+.skeleton-line {
+  background: linear-gradient(90deg, #F1F5F9 25%, #E8F5FE 50%, #F1F5F9 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+.skeleton-photo {
+  aspect-ratio: 4 / 5;
+  width: 100%;
+}
+
+.skeleton-meta {
+  padding: 12px 13px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.skeleton-line {
+  height: 12px;
+  border-radius: 9999px;
+}
+
+.skeleton-line.title {
+  width: 76%;
+}
+
+.skeleton-line.subtitle {
+  width: 42%;
+  height: 10px;
+}
+
+/* Footer */
+.footer-wrap {
+  flex: 0 0 auto;
+  width: 100%;
+  border-top: 1px solid var(--border-subtle);
+  background: var(--bg);
+}
+
+footer {
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 14px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+#environment[data-mode="fake"] {
+  background: var(--accent-tint-soft);
+  color: var(--accent-deep);
+  border: 1px solid var(--accent-border);
+  border-radius: 9999px;
+  padding: 2px 10px;
+  font-weight: 500;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1099px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px 14px;
+  }
+}
+
+@media (max-width: 820px) {
+  body[data-state="results"] .chrome {
+    padding: 10px 16px 12px;
+  }
+
+  body[data-state="results"] .chrome-inner {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "brand badge"
+      "search search";
+    gap: 10px 12px;
+  }
+
+  body[data-state="results"] .brand-mark {
+    width: 34px;
+    height: 34px;
+  }
+
+  body[data-state="results"] .brand-wordmark {
+    font-size: 1.45rem;
+  }
+
+  body[data-state="results"] .hm-badge {
+    font-size: 0.78rem;
+    padding: 4px 10px;
+  }
+
+  body[data-state="results"] .search {
+    max-width: none;
+    padding: 5px 5px 5px 15px;
+  }
+
+  body[data-state="results"] .search-icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  body[data-state="results"] #query {
+    font-size: 1.06rem;
+    padding: 8px 2px;
+  }
+
+  body[data-state="results"] .submit {
+    padding: 10px 18px;
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 720px) {
+  body[data-state="landing"] .chrome {
+    padding: 28px 16px 40px;
+  }
+
+  body[data-state="landing"] .hm-badge {
+    font-size: 0.84rem;
+    padding: 6px 12px;
+  }
+
+  body[data-state="landing"] .search {
+    width: 100%;
+    padding: 6px 6px 6px 16px;
+  }
+
+  .search-icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  #query {
+    font-size: 1.1rem;
+    padding: 10px 2px;
+  }
+
+  .submit {
+    padding: 12px 20px;
+    font-size: 0.98rem;
+  }
+
+  body[data-state="landing"] .chips {
+    width: 100%;
+    gap: 8px;
+  }
+
+  .chip {
+    font-size: 0.88rem;
+    padding: 8px 14px;
+  }
+
+  .results {
+    padding: 16px 16px 40px;
+  }
+
+  .results h2 {
+    font-size: clamp(1.5rem, 6.2vw, 2rem);
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 12px;
+  }
+
+  .photo {
+    padding: 8px;
+  }
+
+  .product-meta {
+    padding: 10px 10px 12px;
+  }
+
+  footer {
+    padding: 12px 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .skeleton-photo,
+  .skeleton-line {
+    animation: none;
+    background: #F1F5F9;
+  }
+
+  .product:not(.product-skeleton):hover,
+  .product:not(.product-skeleton):hover .photo img,
+  .brand:active,
+  .submit:active:not(:disabled),
+  .chip:active:not(:disabled) {
+    transform: none;
+  }
+}
 </style>
 </head>
-<body>
-<div class="shell">
-<header>
-  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">✳</span>StyleOS</a>
-  <span class="catalogue">
-    <!-- H&M wordmark vector from https://commons.wikimedia.org/wiki/File:H%26M-Logo.svg -->
-    <svg class="catalogue-logo" xmlns="http://www.w3.org/2000/svg" viewBox="10.63 8.863 708.662 467.493" role="img" aria-label="H&amp;M">
-      <g transform="translate(-4386.46913,-568.248104)" fill="#CC071E">
-      <path d="M4895.119,591.292c25.74-12.642,38.496-10.983,38.783,1.831 c0.344,16.646-2.117,38.782-3.891,54.799c-9.553,87.055-25.512,158.191-26.713,247.574 c42.043-108.843,77.279-184.492,122.697-277.662c14.416-29.688,23.625-24.139,35.465-29.402 c46.105-20.535,47.822-7.951,41.814,17.161c-22.365,93.01-79.625,385.858-88.375,430.951c-2.518,13.047-16.703,7.516-20.365,2.414 c-16.416-22.709-34.949-23.064-32.891-38.165c10.297-75.181,47.363-263.808,57.031-308.254 c-49.252,100.972-100.332,227.199-126.588,298.77c-5.549,15.198-15.674,14.083-21.965,2.963 c-8.867-15.621-26.084-23.596-28.945-42.055c-8.98-58.688,10.297-170.552,12.984-241.322 c-26.826,77.308-71.844,227.399-91.579,295.211c-8.122,28.058-35.236,23.481-28.029-3.866 c29.973-113.803,94.555-315.078,122.469-387.438C4863.602,597.755,4880.818,598.327,4895.119,591.292"/>
-      <path d="M4731.637,577.334c-8.694-2.116-33.92,11.498-49.422,14.186 c-4.919,0.858-9.61,6.063-11.269,9.782c-24.826,57.03-47.077,111.394-66.354,160.919c-24.654,4.21-53.483,9.753-85.745,17 c23.109-59.278,46.448-117.744,69.214-173.973c11.211-27.686-18.304-30.317-29.745-2.288 c-14.873,36.438-42.73,104.708-73.562,184.281c-22.652,5.554-46.676,11.903-71.788,19.157 c-18.248,5.268-18.991,10.13-11.097,21.073c4.347,6.093,13.328,5.479,17.446,9.821c10.64,11.252,17.104,24.711,36.151,26.748 c-16.989,45.446-33.978,92.312-49.365,137.438c-9.667,28.326,17.847,34.12,28.43,4.146c17.046-48.318,35.007-97.22,53.483-145.978 c15.387-3.576,52.625-11.596,87.003-19.055c-27.285,74.785-45.247,131.581-52.053,159.227c-1.258,5.319,0.858,8.271,2.002,10.439 c9.209,13.402,17.961,13.951,29.802,30.522c3.204,4.519,13.958,6.956,17.618-4.17c25.283-76.37,51.31-148.026,75.563-212.264 c10.067-2.202,28.2-6.578,39.297-23.138c19.734-29.391,25.397-23.43,30.146-32.365c5.949-11.217,2.001-21.748-19.048-19.146 c0,0-7.951,0.566-22.652,2.242c23.338-60.09,43.759-111.057,58.46-149.896C4739.188,588.889,4739.817,579.279,4731.637,577.334"/>
-      <path d="M4697.202,967.071c5.434,13.734,22.423,9.575,15.959-7.001 c-6.579-16.887-22.938-67.722-27.229-84.099c-5.834-22.068,19.449-16.033,6.636-1.606c-10.982,12.406-18.305,17.377-38.611,40.967 c-19.62,22.772-14.3,52.323,6.693,58.85c23.681,7.367,44.56-18.728,57.487-37.873c12.527-18.539,0.4-29.413-12.241-18.453 c-8.123,7.047-17.504,17.869-27,23.704c-7.722,4.696-13.786-0.349-3.489-14.523c11.955-16.411,25.34-30.162,35.293-45.67 c20.307-31.604-19.849-49.822-37.124-29.293c-9.267,10.943-6.921,21.686-4.404,30.906 C4673.234,897.749,4688.335,944.895,4697.202,967.071"/>
-      </g>
-    </svg>
-    <span>catalogue</span>
-  </span>
+<body data-state="landing">
+<header class="chrome">
+  <div class="chrome-inner">
+    <a class="brand" id="brand-reset" href="/" aria-label="StyleOS — Back to search home">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+        <rect x="2" y="2" width="60" height="60" rx="16" fill="#0F1419"/>
+        <path d="M27.6 16.2C27.6 13.4 29.6 11.6 32.1 11.6C34.7 11.6 36.6 13.5 36.6 16.0C36.6 18.2 35.1 19.6 33.1 20.6C32.3 21.0 32.0 21.5 32.0 22.4V25.0" fill="none" stroke="#1D9BF0" stroke-width="3.6" stroke-linecap="round"/>
+        <path d="M23.5 29.2L32.0 24.4L40.5 29.2" fill="none" stroke="#1D9BF0" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M25.0 27.2C27.2 31.8 36.8 31.8 39.0 27.2L45.4 29.1C46.4 29.4 47.3 30.0 47.9 30.8L51.9 35.8C52.6 36.7 52.4 38.0 51.5 38.7L47.6 41.5C46.8 42.1 45.6 41.9 44.9 41.2L43.2 39.3V49.4C43.2 51.0 41.9 52.3 40.3 52.3H23.7C22.1 52.3 20.8 51.0 20.8 49.4V39.3L19.1 41.2C18.4 41.9 17.2 42.1 16.4 41.5L12.5 38.7C11.6 38.0 11.4 36.7 12.1 35.8L16.1 30.8C16.7 30.0 17.6 29.4 18.6 29.1Z" fill="#FFFFFF"/>
+        <path d="M34.8 36.6H39.8V39.5C39.8 40.8 38.7 41.8 37.3 41.8C35.9 41.8 34.8 40.8 34.8 39.5Z" fill="#1D9BF0"/>
+        <path d="M49.0 11.8L50.2 15.3L53.7 16.5L50.2 17.7L49.0 21.2L47.8 17.7L44.3 16.5L47.8 15.3Z" fill="#1D9BF0"/>
+      </svg>
+      <span class="brand-wordmark">Style<span class="brand-accent">OS</span></span>
+    </a>
+
+    <span class="hm-badge">
+      <span class="hm-prefix">Powered by</span>
+      <!-- H&M wordmark vector from https://commons.wikimedia.org/wiki/File:H%26M-Logo.svg -->
+      <svg class="hm-logo" xmlns="http://www.w3.org/2000/svg" viewBox="10.63 8.863 708.662 467.493" role="img" aria-label="H&amp;M">
+        <g transform="translate(-4386.46913,-568.248104)" fill="#CC071E">
+        <path d="M4895.119,591.292c25.74-12.642,38.496-10.983,38.783,1.831 c0.344,16.646-2.117,38.782-3.891,54.799c-9.553,87.055-25.512,158.191-26.713,247.574 c42.043-108.843,77.279-184.492,122.697-277.662c14.416-29.688,23.625-24.139,35.465-29.402 c46.105-20.535,47.822-7.951,41.814,17.161c-22.365,93.01-79.625,385.858-88.375,430.951c-2.518,13.047-16.703,7.516-20.365,2.414 c-16.416-22.709-34.949-23.064-32.891-38.165c10.297-75.181,47.363-263.808,57.031-308.254 c-49.252,100.972-100.332,227.199-126.588,298.77c-5.549,15.198-15.674,14.083-21.965,2.963 c-8.867-15.621-26.084-23.596-28.945-42.055c-8.98-58.688,10.297-170.552,12.984-241.322 c-26.826,77.308-71.844,227.399-91.579,295.211c-8.122,28.058-35.236,23.481-28.029-3.866 c29.973-113.803,94.555-315.078,122.469-387.438C4863.602,597.755,4880.818,598.327,4895.119,591.292"/>
+        <path d="M4731.637,577.334c-8.694-2.116-33.92,11.498-49.422,14.186 c-4.919,0.858-9.61,6.063-11.269,9.782c-24.826,57.03-47.077,111.394-66.354,160.919c-24.654,4.21-53.483,9.753-85.745,17 c23.109-59.278,46.448-117.744,69.214-173.973c11.211-27.686-18.304-30.317-29.745-2.288 c-14.873,36.438-42.73,104.708-73.562,184.281c-22.652,5.554-46.676,11.903-71.788,19.157 c-18.248,5.268-18.991,10.13-11.097,21.073c4.347,6.093,13.328,5.479,17.446,9.821c10.64,11.252,17.104,24.711,36.151,26.748 c-16.989,45.446-33.978,92.312-49.365,137.438c-9.667,28.326,17.847,34.12,28.43,4.146c17.046-48.318,35.007-97.22,53.483-145.978 c15.387-3.576,52.625-11.596,87.003-19.055c-27.285,74.785-45.247,131.581-52.053,159.227c-1.258,5.319,0.858,8.271,2.002,10.439 c9.209,13.402,17.961,13.951,29.802,30.522c3.204,4.519,13.958,6.956,17.618-4.17c25.283-76.37,51.31-148.026,75.563-212.264 c10.067-2.202,28.2-6.578,39.297-23.138c19.734-29.391,25.397-23.43,30.146-32.365c5.949-11.217,2.001-21.748-19.048-19.146 c0,0-7.951,0.566-22.652,2.242c23.338-60.09,43.759-111.057,58.46-149.896C4739.188,588.889,4739.817,579.279,4731.637,577.334"/>
+        <path d="M4697.202,967.071c5.434,13.734,22.423,9.575,15.959-7.001 c-6.579-16.887-22.938-67.722-27.229-84.099c-5.834-22.068,19.449-16.033,6.636-1.606c-10.982,12.406-18.305,17.377-38.611,40.967 c-19.62,22.772-14.3,52.323,6.693,58.85c23.681,7.367,44.56-18.728,57.487-37.873c12.527-18.539,0.4-29.413-12.241-18.453 c-8.123,7.047-17.504,17.869-27,23.704c-7.722,4.696-13.786-0.349-3.489-14.523c11.955-16.411,25.34-30.162,35.293-45.67 c20.307-31.604-19.849-49.822-37.124-29.293c-9.267,10.943-6.921,21.686-4.404,30.906 C4673.234,897.749,4688.335,944.895,4697.202,967.071"/>
+        </g>
+      </svg>
+      <span>catalog</span>
+    </span>
+
+    <p class="tagline">Describe a look, an occasion, or a piece of clothing.</p>
+
+    <form class="search" id="search" role="search">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <circle cx="11" cy="11" r="7"/>
+        <path d="m20 20-3.5-3.5"/>
+      </svg>
+      <input id="query" type="search" aria-label="What do you want to wear?" placeholder="Describe a style, occasion, or piece…" autocomplete="off" maxlength="500" required>
+      <button type="button" class="clear-btn" id="clear-query" aria-label="Clear search" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">
+          <path d="M18 6 6 18M6 6l12 12"/>
+        </svg>
+      </button>
+      <button class="submit" type="submit">Search</button>
+    </form>
+
+    <div class="chips" id="starter-chips" aria-label="Example searches">
+      <button type="button" class="chip" data-query="Minimalist black blazer">Minimalist black blazer</button>
+      <button type="button" class="chip" data-query="Smart-casual navy office look">Smart-casual navy office look</button>
+      <button type="button" class="chip" data-query="Sudadera gris">Sudadera gris</button>
+      <button type="button" class="chip" data-query="Look casual en tonos beige">Look casual en tonos beige</button>
+      <button type="button" class="chip" data-query="Relaxed autumn layering">Relaxed autumn layering</button>
+    </div>
+  </div>
 </header>
-<main>
-  <section class="hero" aria-labelledby="headline">
-    <div>
-      <h1 id="headline">Find <em>your style.</em></h1>
-      <p class="intro">Describe a look, an occasion, or a piece of clothing and see what’s in the catalogue.</p>
-      <form class="search" id="search" role="search">
-        <input id="query" type="search" aria-label="What do you want to wear?" placeholder="What do you want to wear?" autocomplete="off" maxlength="500" required>
-        <button class="submit" type="submit">Search</button>
+
+<main class="main">
+  <section class="results" id="results" aria-labelledby="result-title" hidden>
+    <div class="results-head">
+      <h2 id="result-title">Results</h2>
+      <p class="summary" id="summary" role="status"></p>
+      <form class="clarify-reply" id="clarify-form" hidden>
+        <input id="clarify-input" type="text" aria-label="Reply to clarification" placeholder="Reply to refine your look…" maxlength="300" autocomplete="off" required>
+        <button type="submit" class="clarify-submit" id="clarify-submit">Reply</button>
+        <button type="button" class="clarify-cancel" id="clarify-cancel">New search</button>
       </form>
     </div>
-    <div class="collage" aria-hidden="true">
-      <img src="/images/0929336001.jpg" alt="" fetchpriority="high">
-      <img src="/images/0783573001.jpg" alt="">
-      <img src="/images/0522678003.jpg" alt="">
-      <span>✳</span>
-    </div>
-  </section>
-  <section class="results" id="results" aria-labelledby="result-title" hidden>
-    <h2 id="result-title">Results</h2>
-    <p class="summary" id="summary" role="status"></p>
     <div class="grid" id="products"></div>
   </section>
 </main>
-<footer><span>StyleOS</span><span id="environment">Independent demo · H&amp;M catalogue</span></footer>
+
+<div class="footer-wrap">
+  <footer>
+    <span>StyleOS</span>
+    <span id="environment">Independent demo · H&amp;M catalog</span>
+  </footer>
 </div>
+
 <script>
 const form = document.querySelector('#search');
 const input = document.querySelector('#query');
 const submit = form.querySelector('.submit');
+const clearBtn = document.querySelector('#clear-query');
+const brandReset = document.querySelector('#brand-reset');
+const starterChips = document.querySelector('#starter-chips');
 const results = document.querySelector('#results');
 const heading = document.querySelector('#result-title');
 const summary = document.querySelector('#summary');
 const products = document.querySelector('#products');
 const environment = document.querySelector('#environment');
+const clarifyForm = document.querySelector('#clarify-form');
+const clarifyInput = document.querySelector('#clarify-input');
+const clarifySubmit = document.querySelector('#clarify-submit');
+const clarifyCancel = document.querySelector('#clarify-cancel');
+
+let activeController = null;
+let requestToken = 0;
+let pendingClarification = null;
+
+function prefersReducedMotion() {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+function syncClearButton() {
+  clearBtn.hidden = input.value.length === 0;
+}
+
+function setChipsDisabled(disabled) {
+  for (const chip of starterChips.querySelectorAll('.chip')) {
+    chip.disabled = disabled;
+  }
+}
+
+function renderSkeletons(count = 10) {
+  const fragment = document.createDocumentFragment();
+  for (let i = 0; i < count; i += 1) {
+    const card = document.createElement('article');
+    card.className = 'product product-skeleton';
+    card.setAttribute('aria-hidden', 'true');
+    const photo = document.createElement('div');
+    photo.className = 'skeleton-photo';
+    const meta = document.createElement('div');
+    meta.className = 'skeleton-meta';
+    const title = document.createElement('div');
+    title.className = 'skeleton-line title';
+    const subtitle = document.createElement('div');
+    subtitle.className = 'skeleton-line subtitle';
+    meta.append(title, subtitle);
+    card.append(photo, meta);
+    fragment.append(card);
+  }
+  products.replaceChildren(fragment);
+}
 
 function productCard(product) {
   const card = document.createElement('article');
@@ -129,47 +1023,239 @@ function productCard(product) {
   image.alt = product.name;
   image.loading = 'lazy';
   photo.append(image);
+  const meta = document.createElement('div');
+  meta.className = 'product-meta';
   const name = document.createElement('h3');
   name.textContent = product.name;
   const color = document.createElement('p');
   color.textContent = product.color;
-  card.append(photo, name, color);
+  meta.append(name, color);
+  card.append(photo, meta);
   return card;
 }
 
-form.addEventListener('submit', async event => {
-  event.preventDefault();
-  const query = input.value.trim();
+function transitionToResults() {
+  const fromLanding = document.body.dataset.state === 'landing';
+  const before = fromLanding && !prefersReducedMotion() ? form.getBoundingClientRect() : null;
+  document.body.dataset.state = 'results';
+  results.hidden = false;
+
+  if (before && typeof form.animate === 'function') {
+    const after = form.getBoundingClientRect();
+    const dx = before.left - after.left;
+    const dy = before.top - after.top;
+    const sx = after.width > 0 ? before.width / after.width : 1;
+    form.animate(
+      [
+        { transformOrigin: 'top left', transform: `translate(${dx}px, ${dy}px) scaleX(${sx})` },
+        { transformOrigin: 'top left', transform: 'translate(0px, 0px) scaleX(1)' }
+      ],
+      { duration: 260, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+    );
+    results.animate(
+      [
+        { opacity: 0, transform: 'translateY(10px)' },
+        { opacity: 1, transform: 'translateY(0px)' }
+      ],
+      { duration: 280, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+    );
+  }
+}
+
+function setClarifyBusy(busy) {
+  clarifyInput.disabled = busy;
+  clarifySubmit.disabled = busy;
+  clarifyCancel.disabled = busy;
+}
+
+function hideClarifyForm() {
+  pendingClarification = null;
+  clarifyForm.hidden = true;
+  clarifyInput.value = '';
+  setClarifyBusy(false);
+}
+
+function resetToLanding() {
+  requestToken += 1;
+  if (activeController) {
+    activeController.abort();
+    activeController = null;
+  }
+  submit.disabled = false;
+  submit.textContent = 'Search';
+  setChipsDisabled(false);
+  hideClarifyForm();
+  input.value = '';
+  syncClearButton();
+  heading.textContent = 'Results';
+  summary.textContent = '';
+  delete summary.dataset.tone;
+  products.removeAttribute('aria-busy');
+  products.replaceChildren();
+  results.hidden = true;
+  document.body.dataset.state = 'landing';
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  input.focus();
+}
+
+async function runSearch(rawQuery, followup = null) {
+  const query = rawQuery.trim();
   if (!query || submit.disabled) return;
+
+  requestToken += 1;
+  const token = requestToken;
+  if (activeController) activeController.abort();
+  const controller = new AbortController();
+  activeController = controller;
+
+  transitionToResults();
   submit.disabled = true;
   submit.textContent = 'Searching…';
-  heading.textContent = query;
-  summary.textContent = 'Searching the H&M catalogue…';
-  products.replaceChildren();
-  results.hidden = false;
+  setChipsDisabled(true);
+  clarifyForm.hidden = true;
+  setClarifyBusy(true);
+  heading.textContent = followup ? `${query} · ${followup.clarificationAnswer}` : query;
+  summary.dataset.tone = 'loading';
+  summary.textContent = 'Searching the H&M catalog…';
+  products.setAttribute('aria-busy', 'true');
+  renderSkeletons(10);
+
+  const payload = followup
+    ? {
+        query,
+        clarification_answer: followup.clarificationAnswer,
+        previous_question: followup.previousQuestion,
+        clarify_turn: followup.clarifyTurn
+      }
+    : { query };
+
   try {
     const response = await fetch('/api/search', {
       method: 'POST',
-      headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({query})
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+      signal: controller.signal
     });
-    const data = await response.json();
-    if (!response.ok) throw new Error(data.error || 'We couldn’t complete your search.');
-    summary.textContent = data.products.length ? '' : data.question || 'No pieces found for this search.';
-    products.replaceChildren(...data.products.map(productCard));
-    results.scrollIntoView({block: 'nearest', behavior: 'instant'});
+    let data = {};
+    try {
+      data = await response.json();
+    } catch {
+      data = {};
+    }
+    if (token !== requestToken) return;
+    if (!response.ok) {
+      throw new Error(data.error || 'We couldn’t complete your search.');
+    }
+
+    products.removeAttribute('aria-busy');
+    const items = Array.isArray(data.products) ? data.products : [];
+    if (data.error) {
+      hideClarifyForm();
+      summary.dataset.tone = 'error';
+      summary.textContent = data.error;
+      products.replaceChildren();
+    } else if (items.length) {
+      hideClarifyForm();
+      summary.dataset.tone = 'count';
+      summary.textContent = items.length === 1 ? '1 piece' : `${items.length} pieces`;
+      products.replaceChildren(...items.map(productCard));
+    } else if (data.question) {
+      summary.dataset.tone = 'question';
+      summary.textContent = data.question;
+      products.replaceChildren();
+      pendingClarification = {
+        originalQuery: data.original_query || query,
+        question: data.question,
+        clarifyTurn: Number(data.clarify_turn) || 1
+      };
+      clarifyForm.hidden = false;
+      clarifyInput.value = '';
+      setClarifyBusy(false);
+      clarifyInput.focus();
+    } else {
+      hideClarifyForm();
+      summary.dataset.tone = 'empty';
+      summary.textContent = 'No pieces found for this search.';
+      products.replaceChildren();
+    }
   } catch (error) {
-    summary.textContent = error.message;
-    results.scrollIntoView({block: 'nearest', behavior: 'instant'});
+    if (error && error.name === 'AbortError') return;
+    if (token !== requestToken) return;
+    hideClarifyForm();
+    products.removeAttribute('aria-busy');
+    products.replaceChildren();
+    summary.dataset.tone = 'error';
+    summary.textContent = (error && error.message) || 'We couldn’t complete your search.';
   } finally {
-    submit.disabled = false;
-    submit.textContent = 'Search';
+    if (token === requestToken) {
+      activeController = null;
+      submit.disabled = false;
+      submit.textContent = 'Search';
+      setChipsDisabled(false);
+      setClarifyBusy(false);
+    }
   }
+}
+
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  runSearch(input.value);
 });
 
-fetch('/api/status').then(response => response.json()).then(status => {
-  if (status.fake) environment.textContent = 'Preview · simulated results';
-}).catch(() => {});
+clarifyForm.addEventListener('submit', event => {
+  event.preventDefault();
+  if (!pendingClarification || submit.disabled) return;
+  const answer = clarifyInput.value.trim();
+  if (!answer) return;
+  runSearch(pendingClarification.originalQuery, {
+    clarificationAnswer: answer,
+    previousQuestion: pendingClarification.question,
+    clarifyTurn: pendingClarification.clarifyTurn
+  });
+});
+
+clarifyCancel.addEventListener('click', () => {
+  hideClarifyForm();
+  input.focus();
+});
+
+input.addEventListener('input', syncClearButton);
+
+clearBtn.addEventListener('click', () => {
+  input.value = '';
+  syncClearButton();
+  input.focus();
+});
+
+brandReset.addEventListener('click', event => {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
+    return;
+  }
+  event.preventDefault();
+  resetToLanding();
+});
+
+starterChips.addEventListener('click', event => {
+  const chip = event.target.closest('.chip');
+  if (!chip || chip.disabled) return;
+  const query = chip.dataset.query || '';
+  if (!query) return;
+  input.value = query;
+  syncClearButton();
+  runSearch(query);
+});
+
+syncClearButton();
+
+fetch('/api/status')
+  .then(response => response.json())
+  .then(status => {
+    if (status && status.fake) {
+      environment.textContent = 'Preview mode · simulated results';
+      environment.dataset.mode = 'fake';
+    }
+  })
+  .catch(() => {});
 </script>
 </body>
 </html>

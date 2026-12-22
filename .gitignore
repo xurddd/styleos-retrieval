@@ -1,10 +1,3 @@
-# Local project records
-steering/
-docs/audit/
-HANDOFF.md
-handoff.md
-PROJECT_HISTORY.md
-
 # local environments and caches
 .venv/
 __pycache__/

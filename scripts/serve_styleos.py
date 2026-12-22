@@ -311,11 +311,13 @@ def serve(port, fake, ranking="r26"):
             )
 
         def local_origin(self):
-            host = f"127.0.0.1:{self.server.server_port}"
-            return self.headers.get("Host") == host and self.headers.get("Origin") in (
-                None,
-                f"http://{host}",
-            )
+            port = self.server.server_port
+            allowed_hosts = {f"127.0.0.1:{port}", f"localhost:{port}"}
+            host = self.headers.get("Host")
+            if host not in allowed_hosts:
+                return False
+            origin = self.headers.get("Origin")
+            return origin in (None, f"http://{host}")
 
         def do_GET(self):
             if not self.local_origin():
@@ -353,6 +355,9 @@ def serve(port, fake, ranking="r26"):
                     raise ValueError("Invalid search format.")
                 request = json.loads(self.rfile.read(size))
                 mode, query, automatic = search_request(request)
+                clarification = request.get("clarification_answer")
+                if isinstance(clarification, str) and clarification.strip():
+                    query = f"{query}. {clarification.strip()}"[:500]
             except (TypeError, ValueError):
                 self.json(
                     400,
