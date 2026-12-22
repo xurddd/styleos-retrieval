@@ -217,7 +217,7 @@ recall and noisy web-search evidence remain the real quality bottleneck.
 Because of that gap, `main` keeps the hosted GPT-6.1 Terra planner paired with
 local Qwen3-VL-Embedding-2B retrieval, while the full local-expander code,
 evaluations and closing report are archived on the `research/open-expander-v1`
-branch.
+branch (see [docs/open-expander-findings.md](docs/open-expander-findings.md)).
 
 ### Returning to a usable demo
 
